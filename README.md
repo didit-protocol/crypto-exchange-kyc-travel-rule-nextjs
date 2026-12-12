@@ -17,10 +17,12 @@ Each step names the Didit product and the call that does the work.
 ### 1. Sign up with a passkey (Didit Authentication)
 
 A trader creates an account in the exchange's own page.
-Passkey comes first, with Google, Apple and an email code as fallbacks.
+Passkey comes first, with Google, Apple and an email code as fallbacks, and bot protection on the form.
+The form also shows what the Signals SDK read from the browser, as `browser on OS`.
+The SDK only collects the device fingerprint and evidence: Didit scores bots on its servers, so the demo shows no bot score.
 The app wraps the page in `<DiditAuth>` from `@didit-protocol/auth-nextjs` and lets `diditAuthProxy` serve the sign-up, callback and session routes.
 
-![The Kestrel sign-up with Create a passkey, Google, Apple and email code options](docs/images/kestrel-crypto-exchange-passkey-sign-up.webp)
+![The Kestrel sign-up with Create a passkey, Google, Apple and email code options and a Signals device callout showing the visitor's browser and OS](docs/images/kestrel-crypto-exchange-passkey-sign-up.webp)
 
 From `middleware.ts` (lines 11-26):
 
@@ -256,7 +258,7 @@ sequenceDiagram
 | Capability | Didit product | Where in the code |
 | --- | --- | --- |
 | Passkey, Google, Apple and email-code sign-up | Authentication | `middleware.ts`, `app/layout.tsx`, `lib/didit/provider.tsx` |
-| Device fingerprint and bot score | Signals SDK | `lib/didit/browser.ts`, `lib/didit/provider.tsx` |
+| Device fingerprint (browser and OS shown in the demo; bot scoring runs server side at Didit) | Signals SDK | `lib/didit/browser.ts`, `lib/didit/provider.tsx` |
 | KYC and AML onboarding | Verification and AML screening | `app/api/crypto-exchange/account/route.ts`, `scripts/lib/workflows.mjs` |
 | Transactions unlock after approval | Verification decision | `app/api/crypto-exchange/token/route.ts` |
 | Wallet screening on deposits and withdrawals | Transaction Monitoring, Wallet Screening | `lib/crypto-exchange/transactions.ts` |
